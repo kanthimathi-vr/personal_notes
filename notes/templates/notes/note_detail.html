@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>{{ object.title }}</h2>
+  <p>{{ object.content }}</p>
+  <hr>
+  <p><strong>Created:</strong> {{ object.created_at|date:"M d, Y H:i" }}</p>
+
+  <a href="{% url 'note-update' object.pk %}" class="btn btn-warning">Edit</a>
+  <a href="{% url 'note-delete' object.pk %}" class="btn btn-danger">Delete</a>
+  <a href="{% url 'note-list' %}" class="btn btn-secondary">Back to Notes</a>
+{% endblock %}

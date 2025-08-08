@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home - Personal Notes{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+  <h1>Welcome to Personal Notes App</h1>
+  <p class="lead">Manage your notes easily and securely.</p>
+
+  {% if user.is_authenticated %}
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="{% url 'note-list' %}" class="btn btn-primary btn-lg">View My Notes</a>
+      <a href="{% url 'note-create' %}" class="btn btn-success btn-lg">Create New Note</a>
+      <a href="{% url 'logout' %}" class="btn btn-danger btn-lg">Logout</a>
+    </div>
+  {% else %}
+    <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Login</a>
+      </div>
+  {% endif %}
+</div>
+{% endblock %}
